@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seda y Silueta</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Raleway',sans-serif;
+  background:
+    linear-gradient(rgba(246,242,235,0.85), rgba(246,242,235,0.85)),
+    url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf');
+  background-size:cover;
+  background-attachment:fixed;
+  color:#333;
+}
+
+h1,h2,h3{font-family:'Playfair Display',serif}
+
+/* NAV */
+nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+nav a{
+  text-decoration:none;
+  color:#333;
+  margin-left:20px;
+}
+
+/* HEADER */
+header{
+  height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+    url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+}
+
+header h1{
+  font-size:4rem;
+  letter-spacing:2px;
+}
+
+/* SECCIONES */
+section{
+  padding:100px 20px;
+  max-width:1100px;
+  margin:80px auto;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(12px);
+  border-radius:30px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+
+/* TITULOS */
+.title{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.title h2{
+  font-size:2.8rem;
+  font-weight:500;
+}
+
+.title::after{
+  content:"";
+  display:block;
+  width:60px;
+  height:2px;
+  background:#d4af37;
+  margin:15px auto;
+}
+
+/* CONTENIDO */
+.container{
+  display:flex;
+  gap:40px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.text{flex:1}
+
+.box{
+  padding:40px;
+  border-radius:25px;
+  background:white;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  line-height:1.6;
+}
+
+.image{flex:1}
+
+.image img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.12);
+  clip-path: polygon(10% 0%, 90% 5%, 100% 90%, 0% 100%);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+/* CARDS MEJORADAS CON HOVER */
+.card{
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.08);
+  transition:0.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:10px;
+  clip-path: polygon(10% 0%, 90% 5%, 100% 90%, 0% 100%);
+  transition:0.5s;
+}
+
+/* overlay oscuro */
+.card::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+  opacity:0;
+  transition:0.4s;
+  border-radius:25px;
+}
+
+/* texto oculto */
+.card p{
+  position:absolute;
+  bottom:20px;
+  left:20px;
+  right:20px;
+  color:#fff;
+  font-size:0.95rem;
+  line-height:1.4;
+  opacity:0;
+  transform:translateY(20px);
+  transition:0.4s;
+  z-index:2;
+}
+
+/* titulo */
+.card h3{
+  transition:0.4s;
+  position:relative;
+  z-index:2;
+}
+
+/* hover */
+.card:hover::after{
+  opacity:1;
+}
+
+.card:hover img{
+  transform:scale(1.08);
+}
+
+.card:hover p{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* 🔥 FIX EXACTO: desaparece el subtítulo */
+.card:hover h3{
+  opacity:0;
+}
+
+/* CONTACTO */
+.contact{
+  background:#1c1c1c;
+  color:white;
+  border-radius:30px;
+  text-align:center;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:10px;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#d4af37;
+  color:white;
+  cursor:pointer;
+}
+
+/* REDES */
+.social a{
+  display:block;
+  margin:10px 0;
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.social a:hover{
+  color:#d4af37;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#111;
+  color:#aaa;
+}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .container{flex-direction:column}
+  header h1{font-size:2.5rem}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h3>Seda y Silueta</h3>
+  <div>
+    <a href="#">Inicio</a>
+    <a href="#gestion">Gestión</a>
+    <a href="#calidad">Calidad</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<header>
+  <div>
+    <h1>Seda y Silueta</h1>
+    <p>Mariana Ramírez · Paola Gómez</p>
+  </div>
+</header>
+
+<section id="gestion">
+  <div class="title"><h2>Gestión responsable de sobrantes</h2></div>
+
+  <div class="container">
+    <div class="text box">
+      <p>
+        En nuestro compromiso con el medio ambiente, transformamos los sobrantes de tela
+        en nuevas oportunidades. Clasificamos cada retazo por composición y color para su reutilización,
+        reciclaje o donación.
+      </p>
+    </div>
+
+    <div class="image">
+      <img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c">
+    </div>
+  </div>
+</section>
+
+<section id="calidad">
+  <div class="title"><h2>Política de calidad</h2></div>
+
+  <div class="grid">
+    <div class="card">
+      <img src="objetivo.png">
+      <h3>Objetivo</h3>
+      <p>Garantizar que todos los sobrantes derivados del proceso de corte y confección sean clasificados y tratados bajo estándares de limpieza y utilidad, minimizando el impacto ambiental.</p>
+    </div>
+
+    <div class="card">
+      <img src="Integridad.jpg">
+      <h3>Integridad</h3>
+      <p>Solo se consideran sobrantes aprovechables aquellos libres de manchas, perforaciones o defectos del tejido.</p>
+    </div>
+
+    <div class="card">
+      <img src="composicion.png">
+      <h3>Composición</h3>
+      <p>Separación estricta por tipo de fibra como algodón, mezcla o poliéster para facilitar su reciclaje.</p>
+    </div>
+
+    <div class="card">
+      <img src="dimension.png">
+      <h3>Dimensión</h3>
+      <p>Clasificación por tamaño: grandes, medianos y pequeños según su posible reutilización.</p>
+    </div>
+  </div>
+
+  <div class="title" style="margin-top:60px"><h2>Destino final</h2></div>
+
+  <div class="grid">
+    <div class="card">
+      <img src="reusar.jpg">
+      <h3>Reutilización</h3>
+      <p>Creación de accesorios o nuevas piezas textiles a partir de sobrantes.</p>
+    </div>
+
+    <div class="card">
+      <img src="donacion.jpg">
+      <h3>Donación</h3>
+      <p>Entrega de materiales a proyectos educativos, sociales o emprendimientos.</p>
+    </div>
+
+    <div class="card">
+      <img src="reutilizacion.jpg">
+      <h3>Reciclaje</h3>
+      <p>Transformación de los sobrantes en nuevas fibras o materiales reutilizables.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <h2>Contáctanos</h2>
+  <p>Diagonal 65 c - 103 local</p>
+
+  <form>
+    <input type="text" placeholder="Nombre">
+    <input type="email" placeholder="Correo">
+    <textarea placeholder="Mensaje"></textarea>
+    <button>Enviar</button>
+  </form>
+
+  <div class="social">
+    <a href="https://www.facebook.com/seda.ysilueta"><i class="fab fa-facebook"></i> Facebook: Seda y Silueta</a>
+    <a href="https://www.instagram.com/seda_ysilueta"><i class="fab fa-instagram"></i> Instagram: @seda_ysilueta  </a>
+    <a href="https://www.tiktok.com/@seda.silueta"><i class="fab fa-tiktok"></i> TikTok: @seda.silueta</a>
+  </div>
+</section>
+
+<footer>
+  Seda y Silueta © 2026
+</footer>
+
+</body>
+</html>
